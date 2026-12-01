@@ -1,4 +1,4 @@
-FROM node:26.13.0-slim AS build
+FROM node:26.13.1-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./
@@ -6,7 +6,7 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-FROM node:26.13.0-slim
+FROM node:26.13.1-slim
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=8080
 COPY --from=build --chown=node:node /app/.next/standalone ./
