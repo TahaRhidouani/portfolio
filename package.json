@@ -52,7 +52,7 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "minimatch@^10": "^11.0.1",
+    "minimatch@^10": "^11.0.7",
     "@typegoose/typegoose": {
       "mongoose": "$mongoose"
     }
